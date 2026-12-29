@@ -1,0 +1,23 @@
+name: Lenkesjekk
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lenker:
+    name: Interne lenker, bilder og ankere
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Kjør lychee
+        uses: lycheeverse/lychee-action@v2.9.0
+        with:
+          lycheeVersion: v0.25.0
+          # --offline: bare filer i repoet, ingen eksterne nettsider (raskt og stabilt)
+          args: --offline --no-progress --include-fragments './**/*.html'
+          fail: true

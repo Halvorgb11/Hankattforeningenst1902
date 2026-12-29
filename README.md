@@ -1,35 +1,47 @@
-# Hankattforeningen st.1902
+# Hankattforeningen st. 1902
 
-Dette er et statisk nettsted for Hankattforeningen, bygget i ren HTML/CSS uten rammeverk og uten byggverktøy.
+[![Lenkesjekk](https://github.com/Halvorgb11/Hankattforeningenst1902/actions/workflows/lenkesjekk.yml/badge.svg)](https://github.com/Halvorgb11/Hankattforeningenst1902/actions/workflows/lenkesjekk.yml)
 
-## Oppsett lokalt
+Nettstedet til Hankattforeningen st. 1902, en studentforening på NMBU: **<https://hankattforeningen1902.no/>**
 
-1. Åpne `index.html` i nettleseren.
-2. Alternativt kan du bruke en enkel lokal server i mappen:
+Nettstedet er statisk, i ren HTML og CSS med litt JavaScript, uten rammeverk og uten byggsteg. Det ligger på Netlify, som publiserer filene som de er.
+
+## Kjør lokalt
+
+Åpne `index.html` i nettleseren, eller start en enkel server fra mappen med repoet:
 
 ```bash
-cd /Users/halvor/Dev/Nettside\ HKF
 python3 -m http.server 8000
 ```
 
-Deretter kan du åpne `http://localhost:8000`.
+Åpne så <http://localhost:8000>.
 
 ## Filstruktur
 
 - `index.html` – forside
+- `om-hankattforeningen.html` – om foreningen
 - `hankatter.html` – medlemsoversikt
 - `hierarki.html` – struktur og hierarki
-- `nach-pa-loftet.html` – nach på loftet
-- `treenighet.html` – Den Kulturelle Treenighet
-- `kontakt.html` – kontaktinformasjon
+- `nach-pa-loftet.html` – Nach på loftet?
+- `treenighet.html` – diplomatiske relasjoner og Den Kulturelle Treenighet
 - `revyarkivet.html` – revyer med Kulturelle år, kommentarer og presseomtaler
-- `css/revyarkivet.css` – styling for revyarkivet
-- `css/style.css` – felles styling
-- `images/` – bildeplassering for senere innhold
+- `galleri.html` – bildegalleri med lysbildefremvisning
+- `kontakt.html` – kontaktinformasjon
+- `css/style.css` – felles stil; `css/galleri.css`, `css/revyarkivet.css` og `css/treenighet.css` for enkeltsider
+- `js/galleri.js` – lysbildefremvisningen i galleriet
+- `js/live-date.js` – dagens dato og hvilket Kulturelle år vi er i (året skifter 1. mai)
+- `images/` – bilder, logoer og favicon
+- `revyoversikt_1970_1999.xlsx` – kildedata for revyarkivet (se under)
 
-## Deploy
+## Kvalitetssjekk
 
-Last opp alle filene og mappene som statiske filer til Netlify eller Cloudflare Pages. Ingen byggsteg kreves.
+Ved hver push og pull request kjører GitHub Actions [lychee](https://github.com/lycheeverse/lychee) på alle HTML-filene. Den sjekker at interne lenker, bilder og `#ankere` finnes. Netlify skiller mellom store og små bokstaver i filnavn, så `Bilde.JPG` og `bilde.jpg` er ikke den samme filen. Samme sjekk lokalt:
+
+```bash
+lychee --offline --include-fragments './**/*.html'
+```
+
+Krymp store bilder før de legges inn. Portrettene vises som 140 × 140 piksler, så 1000 piksler på den lengste siden er nok. Fjern også posisjonsdata (GPS) fra bilder tatt med mobilen.
 
 ## Vedlikehold av revyarkivet
 
@@ -78,3 +90,7 @@ Presseomtalen kan også inneholde lenker til avisartikler eller innskannede utkl
 Utelat `div.revue-press` hvis ingen presseomtale finnes. Omtalene vises direkte.
 Det er ikke nødvendig med et
 plassholderbilde for revyer uten bilder.
+
+## Lisens
+
+Koden (HTML, CSS og JavaScript) er MIT-lisensiert, se [LICENSE](LICENSE). Tekst, bilder, logoer og annet innhold tilhører Hankattforeningen st. 1902 og er ikke omfattet av lisensen.
