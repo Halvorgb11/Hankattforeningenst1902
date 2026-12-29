@@ -1,7 +1,7 @@
 # Hankattforeningen Nettsted – Claude Agent Instruksjoner
 
 ## Prosjektoversikt
-Dette er et statisk nettsted for Hankattforeningen st.1902, en lukket studentforening på NMBU. Nettstedet er bygget i ren HTML/CSS uten rammeverk eller byggverktøy, og skal deployes som statiske filer til Netlify eller Cloudflare Pages.
+Dette er et statisk nettsted for Hankattforeningen st.1902, en lukket studentforening på NMBU. Nettstedet er bygget i ren HTML/CSS uten rammeverk eller byggverktøy, og ligger på Netlify: https://hankattforeningen1902.no/
 
 ## Visuell Stil og Tone
 - **Tone**: Ironisk, høytidelig, mørk og "dreamcult-aktig", skrevet på korrekt bokmål som gjerne kan være gammeldags
@@ -18,9 +18,13 @@ Dette er et statisk nettsted for Hankattforeningen st.1902, en lukket studentfor
 - `nach-pa-loftet.html` – Nach på loftet?
 - `treenighet.html` – Den Kulturelle Treenighet
 - `kontakt.html` – Adresse, e-post, om å bli Aspirant
-- `css/style.css` – Felles styling
+- `om-hankattforeningen.html`, `revyarkivet.html`, `galleri.html` – om foreningen, revyarkivet og bildegalleriet
+- `css/style.css` – Felles styling (pluss egne CSS-filer for galleri, revyarkiv og treenighet)
+- `js/galleri.js`, `js/live-date.js` – lysbildefremvisning og dato/Kulturelt år
 - `images/` – Bilder (logo: Tigeren-logo.png)
 - `README.md` – Instruksjoner for kjøring/deploy
+- `.github/workflows/lenkesjekk.yml` – lychee sjekker interne lenker, bilder og ankere ved push og PR
+- `LICENSE` – MIT for koden; innholdet tilhører foreningen
 
 ## Hierarki og Titler
 (Slik det står på hankatter.html)
@@ -57,13 +61,14 @@ Dette er et statisk nettsted for Hankattforeningen st.1902, en lukket studentfor
 4. **Responsivitet**: Test og finjuster mobilvisning
 5. **SEO**: Legg til meta-beskrivelser, alt-tekst på bilder
 6. **Tilgjengelighet**: Sørg for god kontrast og navigasjon
-7. **Deploy**: Test deploy til Netlify/Cloudflare Pages
+7. ~~**Deploy**~~: Ferdig – ligger på Netlify.
 
 ## Tekniske Krav
 - Semantisk HTML, lang="nb"
 - Mobil-responsiv
-- Ingen JavaScript nødvendig (statisk)
-- Behold visuelt uttrykk fra mockup
+- Statisk; JavaScript bare der det trengs (galleri, dato)
+- Behold det etablerte visuelle uttrykket
+- Bilder: krymp før de legges inn (portretter vises 140 × 140 px) og fjern GPS-data. Filnavn er store/små-sensitive på Netlify.
 - Felles header/footer på alle sider
 
 ## Arbeidsflyt
